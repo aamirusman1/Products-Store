@@ -2,9 +2,12 @@ package com.example.configservice.environment;
 
 import com.example.configservice.entity.ConfigProperty;
 import com.example.configservice.repository.ConfigPropertyRepo;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cloud.config.environment.Environment;
 import org.springframework.cloud.config.environment.PropertySource;
 import org.springframework.cloud.config.server.environment.EnvironmentRepository;
+import org.springframework.core.env.PropertiesPropertySource;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
@@ -22,10 +25,7 @@ public class DatabaseEnvironmentRepository implements EnvironmentRepository {
 
     @Override
     public Environment findOne(String application, String profile, String label) {
-        // Default profile and label
-        if (profile == null || profile.isEmpty()) {
-            profile = "default";
-        }
+        // If no label given, default to "master"
         if (label == null || label.isEmpty()) {
             label = "master";
         }
@@ -43,4 +43,6 @@ public class DatabaseEnvironmentRepository implements EnvironmentRepository {
         environment.add(new PropertySource("database", properties));
         return environment;
     }
+
+
 }
